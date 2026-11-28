@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Profitway: deep green and gold from the logo, on a warm paper background. */
+@theme inline {
+  --font-sans: var(--font-mukta), "Noto Sans Devanagari", Arial, sans-serif;
+  --color-brand-50: #eef7f1;
+  --color-brand-100: #d6ecdd;
+  --color-brand-600: #1f7a45;
+  --color-brand-700: #17633a;
+  --color-brand-800: #124d2e;
+  --color-brand-900: #0d3a23;
+  --color-gold-100: #f8edd2;
+  --color-gold-400: #e0b24a;
+  --color-gold-500: #c99a2e;
+  --color-gold-700: #8a6414;
+  --color-paper: #fbf8f1;
+  --color-ink: #1b2a21;
+  --color-muted: #55645b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:lang(hi) body,
+:lang(hi-IN) body {
+  line-height: 1.7;
+}
+
+::selection {
+  color: #fff;
+  background: var(--color-brand-700);
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility eyebrow {
+  @apply text-sm font-bold uppercase tracking-[0.14em] text-gold-700;
+}
+@utility h1 {
+  @apply text-4xl font-extrabold leading-tight tracking-tight text-brand-900 sm:text-5xl;
+}
+@utility h2 {
+  @apply text-3xl font-extrabold leading-tight tracking-tight text-brand-900 sm:text-4xl;
+}
+@utility lead {
+  @apply text-lg leading-relaxed text-muted;
+}
+@utility card {
+  @apply rounded-2xl border border-brand-100 bg-white p-6 shadow-[0_1px_0_rgba(13,58,35,0.04)];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500;
+}
+@utility btn-primary {
+  @apply btn bg-brand-700 text-white hover:bg-brand-800;
+}
+@utility btn-gold {
+  @apply btn bg-gold-400 text-brand-900 hover:bg-gold-500;
+}
+@utility btn-ghost {
+  @apply btn border border-brand-700/25 bg-white text-brand-800 hover:bg-brand-50;
+}
+@utility field {
+  @apply w-full rounded-xl border border-brand-100 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-bold text-brand-900;
+}
+@utility section {
+  @apply py-16 sm:py-20;
+}
+
+
+/* ------------------------------------------------------------------ admin (/admin) */
+@utility admin-input {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 disabled:bg-slate-50;
+}
+@utility admin-label {
+  @apply mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500;
+}
+@utility admin-card {
+  @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm;
+}
+@utility admin-btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility admin-btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-800 px-4 py-2.5 text-sm font-black text-white transition hover:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+
+input[type="range"] {
+  accent-color: var(--color-brand-700);
+}
