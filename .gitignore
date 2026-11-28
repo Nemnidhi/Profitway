@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Site content, uploads and enquiries (live data, never in git)
 /data
+
+# Data for the temporary client preview link (no admin users)
+/data-preview

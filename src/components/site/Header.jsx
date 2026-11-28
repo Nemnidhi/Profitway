@@ -27,16 +27,16 @@ export default function Header({ lang, nav, items, phone, phoneDisplay, logo }) 
   return (
     <header className="sticky top-0 z-40 border-b border-brand-100 bg-paper/95 backdrop-blur">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href={`/${lang}`} className="flex items-center gap-2.5" aria-label="Profitway">
+        <Link href={`/${lang}`} className="flex min-w-0 items-center gap-2.5" aria-label="Profitway">
           {logo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logo} alt="Profitway" className="h-10 w-auto" />
           ) : (
             <>
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-800 text-lg font-extrabold text-gold-400">PW</span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-800 text-lg font-extrabold text-gold-400">PW</span>
               <span className="leading-none">
                 <span className="block text-xl font-extrabold tracking-tight text-brand-900">Profitway</span>
-                <span className="block whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-700">Investment · Health & Wealth</span>
+                <span className="hidden whitespace-nowrap text-[11px] sm:block font-semibold uppercase tracking-[0.18em] text-gold-700">Investment · Health & Wealth</span>
               </span>
             </>
           )}
