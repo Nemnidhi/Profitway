@@ -104,7 +104,7 @@ export default async function HomePage({ params }) {
 
       <section className="section bg-white">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2">
-          <Photo name="about-cover" alt={t.about.coverAlt} aspect="aspect-[16/11]" placeholder={t.common.photoSoon} contain />
+          <Photo name="about-cover" alt={t.about.coverAlt} aspect="aspect-[3/2]" placeholder={t.common.photoSoon} contain />
           <div className="space-y-4">
             <p className="eyebrow">{h.storyEyebrow}</p>
             <h2 className="h2">{h.storyTitle}</h2>

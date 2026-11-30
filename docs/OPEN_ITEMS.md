@@ -10,15 +10,13 @@ live site (godigital365.website, built on GoDaddy Airo) is untouched.
 | 1 | Whole site in Hindi and English | Every page exists at /hi/... and /en/...; switch in the header; first visit picks Hindi if the browser's first language is Hindi; the choice is remembered. |
 | 2 | Hours Mon–Fri 10–7, Sat–Sun 11–5 | Contact page and footer, plus an "Open now / Closed now" badge (Indian time). The old site said Mon–Sat 9–7. |
 | 3 | Founder story from Documents into About | The 7-chapter "Raakh se Roshni Tak" story is now the main part of About, with the lessons, gratitude, promise and next dream. |
-| 4 | New photo in "Jinke haath mein aapka bharosa hai" | Section is on Documents; the photo is read from `public/images/biikash.*`. **Need the original photo file** (WhatsApp screenshots are too small). |
-| 5 | About cover image (collage) | About opens with it (and the home page story block); file `public/images/about-cover.*`. **Need the original image file.** |
+| 4 | New photo in "Jinke haath mein aapka bharosa hai" | Section is on Documents; done 30 Nov: `public/images/biikash.webp` (the client's 27 Nov photo, cropped 4:5). |
+| 5 | About cover image (collage) | done 30 Nov: `public/images/about-cover.webp`, shown whole (3:2) on About and the home page story block. |
 
 ## Files to drop into public/images
 
 Any of .webp / .jpg / .png, by these names. Missing ones show a neat placeholder, nothing breaks.
 
-- `about-cover` — the journey collage (sent on WhatsApp 27 Nov)
-- `biikash` — the new director photo (sent on WhatsApp 27 Nov)
 - `puja` — Co-Director photo
 - `logo` — Profitway logo (until then a "PW" mark is shown)
 - `doc-iso`, `doc-mca`, `doc-trademark`, `doc-pledge` — certificate scans

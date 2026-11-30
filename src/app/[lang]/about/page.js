@@ -23,7 +23,7 @@ export default async function AboutPage({ params }) {
             <h1 className="h1">{a.title}</h1>
             <p className="lead">{a.lead}</p>
           </div>
-          <Photo name="about-cover" alt={a.coverAlt} aspect="aspect-[16/10]" placeholder={t.common.photoSoon} sizes="(min-width: 1152px) 1104px, 100vw" priority contain className="bg-white shadow-sm" />
+          <Photo name="about-cover" alt={a.coverAlt} aspect="aspect-[3/2]" placeholder={t.common.photoSoon} sizes="(min-width: 1152px) 1104px, 100vw" priority contain className="bg-white shadow-sm" />
         </div>
       </section>
 
