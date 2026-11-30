@@ -63,7 +63,24 @@ the Sensex 12% CAGR chart, the "SIP ₹2.5 Cr vs home loan" comparison, "which m
 
 - Other photos missing: Puja ji and the 7 chapter pictures from their old site added.
 - Story sequence: back to their own numbering (the chapter pictures say Fire = chapter 3); the old site's text had it 5th.
-  The years now read Fire 2024 before Accident 2022-23 - confirm.
+  Years: confirmed by the client the same day (see below).
 - Logo: emblem in the header, full logo in the footer.
 - Tagline "Right Advice, Strong Future." (Hindi: सही सलाह, मज़बूत भविष्य।) in the header, home page and footer - an MFD saying
   "advice": their call with their CA.
+
+## Client's WhatsApp, 30 Nov (second round)
+
+- Years from the client: fire February 2020 (a month before Corona), accident about 2023, father early 2025, house sold mid 2025,
+  shop closed end 2025, Indore 15 January 2026. Shop 2007 - 2025. The order already matched these dates; years and texts updated.
+- "Eh 5 number series mein jayega, baki thik hai": not clear which picture he meant (the one above it in the chat is the
+  Om Auto Parts chapter 2 picture). With his dates the order is roots, shop, fire, accident, father, house, Indore. Ask.
+- Language switch: now EN | हिंदी right beside the logo on every screen (was inside the phone menu), and a full page load.
+  It worked in our tests before and after; if it still fails for him, ask which phone / browser (WhatsApp's own browser?).
+- Full company name "Profitway Investment Health & Wealth Advisory Pvt. Ltd." in a strip above the header and under the
+  footer logo (it was only in the footer's small print).
+- Our story removed from the home page (only on the Our story page now).
+- Home: illustrated goal cards (higher education, marriage, retirement, health, life, home, emergency fund, shop cover),
+  cartoon pictures drawn in SVG (src/components/site/GoalArt.jsx). They are marked "Example": we do not write made-up client
+  testimonials. Real ones need the client's words and the person's written permission; a picture dropped in as
+  public/images/goal-<key>.webp replaces the drawing.
+- SIP and goal calculators: growth rate is 8 / 10 / 12% (buttons), and the SIP shows the value at all three.

@@ -1,12 +1,23 @@
 import Link from "next/link";
-import { ArrowRightIcon, BriefcaseIcon, FlameIcon, GraduationCapIcon, HeartPulseIcon, HomeIcon, PiggyBankIcon, ShieldCheckIcon, SproutIcon, SunsetIcon, TrendingUpIcon, UmbrellaIcon } from "lucide-react";
+import { ArrowRightIcon, HomeIcon, PiggyBankIcon, QuoteIcon, ShieldCheckIcon, SproutIcon, TrendingUpIcon, UmbrellaIcon } from "lucide-react";
 import { getDict } from "@/lib/i18n";
 import { SectionHead, CtaBand } from "@/components/site/Blocks";
-import Photo from "@/components/site/Photo";
+import GoalArt from "@/components/site/GoalArt";
+import { photo } from "@/lib/photos";
 
 const STEP_ICONS = [PiggyBankIcon, ShieldCheckIcon, SproutIcon];
 const PILLAR = { insurance: { icon: UmbrellaIcon, anchor: "#insurance" }, mf: { icon: TrendingUpIcon, anchor: "#mutual-funds" }, property: { icon: HomeIcon, anchor: "#home" } };
-const SITUATION_ICONS = [HeartPulseIcon, FlameIcon, BriefcaseIcon, GraduationCapIcon, HomeIcon, SunsetIcon];
+// Where each goal story's link goes: the goal planner for savings goals, the services page for cover.
+const STORY_LINK = {
+  education: "/goals?tab=goal&goal=education#calculators",
+  marriage: "/goals?tab=goal&goal=marriage#calculators",
+  retirement: "/goals?tab=goal&goal=retirement#calculators",
+  health: "/services#insurance",
+  life: "/goals?tab=cover#calculators",
+  home: "/goals?tab=home#calculators",
+  emergency: "/goals?tab=goal&goal=emergency#calculators",
+  business: "/services#insurance",
+};
 
 export default async function HomePage({ params }) {
   const { lang } = await params;
@@ -102,21 +113,6 @@ export default async function HomePage({ params }) {
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="wrap grid items-center gap-10 lg:grid-cols-2">
-          <Photo name="about-cover" alt={t.about.coverAlt} aspect="aspect-[3/2]" placeholder={t.common.photoSoon} contain />
-          <div className="space-y-4">
-            <p className="eyebrow">{h.storyEyebrow}</p>
-            <h2 className="h2">{h.storyTitle}</h2>
-            <p className="lead">{h.storyText}</p>
-            <p className="text-lg font-bold italic text-brand-800">{t.about.proverb}</p>
-            <Link href={`/${lang}/about`} className="btn-primary">
-              {h.storyLink}
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="section">
         <div className="wrap">
           <SectionHead eyebrow={h.whyEyebrow} title={h.whyTitle} />
@@ -133,21 +129,36 @@ export default async function HomePage({ params }) {
 
       <section className="section bg-white">
         <div className="wrap">
-          <SectionHead eyebrow={h.situationsEyebrow} title={h.situationsTitle} />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {h.situations.map((item, i) => {
-              const Icon = SITUATION_ICONS[i];
+          <SectionHead eyebrow={h.storiesEyebrow} title={h.storiesTitle} lead={h.storiesLead} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {h.stories.map((story) => {
+              const picture = photo(`goal-${story.key}`);
               return (
-                <div key={item.title} className="flex gap-4 rounded-2xl border border-brand-100 bg-paper p-5">
-                  <Icon className="mt-1 h-6 w-6 shrink-0 text-gold-500" aria-hidden="true" />
-                  <div>
-                    <h3 className="font-extrabold text-brand-900">{item.title}</h3>
-                    <p className="text-muted">{item.text}</p>
+                <article key={story.key} className="flex flex-col overflow-hidden rounded-2xl border border-brand-100 bg-paper">
+                  <div className="relative aspect-[3/2] overflow-hidden">
+                    {picture ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={picture} alt="" className="h-full w-full object-cover" />
+                    ) : (
+                      <GoalArt kind={story.key} className="h-full w-full" />
+                    )}
+                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-bold text-brand-800">{h.storiesExample}</span>
                   </div>
-                </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-lg font-extrabold text-brand-900">{story.title}</h3>
+                    <p className="mt-2 flex-1 text-muted">
+                      <QuoteIcon className="mr-1 inline h-4 w-4 -translate-y-0.5 text-gold-500" aria-hidden="true" />
+                      {story.text}
+                    </p>
+                    <Link href={`/${lang}${STORY_LINK[story.key]}`} className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:gap-2">
+                      {h.storiesCta} <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
               );
             })}
           </div>
+          <p className="mt-6 text-sm text-muted">{h.storiesNote}</p>
         </div>
       </section>
 

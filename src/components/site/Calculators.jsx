@@ -33,6 +33,24 @@ function Slider({ label, value, onChange, min, max, step, format, suffix }) {
   );
 }
 
+// The growth rates offered (client, 30 Nov 2026): 8, 10 and 12% a year, chosen with one tap.
+const RATES = [8, 10, 12];
+
+function RateChoice({ label, value, onChange }) {
+  return (
+    <div>
+      <p className="mb-1.5 text-sm font-bold text-brand-900">{label}</p>
+      <div className="flex gap-2" role="radiogroup" aria-label={label}>
+        {RATES.map((r) => (
+          <button key={r} type="button" role="radio" aria-checked={value === r} onClick={() => onChange(r)} className={`flex-1 rounded-xl border py-2.5 text-lg font-extrabold transition ${value === r ? "border-brand-800 bg-brand-800 text-white" : "border-brand-100 bg-white text-brand-800 hover:bg-brand-50"}`}>
+            {r}%
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Result({ items }) {
   return (
     <div className="grid gap-3 sm:grid-cols-3">
@@ -81,7 +99,7 @@ export default function Calculators({ t, lang, initialTab = "sip", initialGoal =
     setGoalYears(GOAL_START[key][1]);
   };
 
-  const rateSlider = <Slider label={c.assumed} value={rate} onChange={setRate} min={4} max={15} step={0.5} suffix="%" />;
+  const rateSlider = <RateChoice label={c.assumed} value={rate} onChange={setRate} />;
   const yrs = u.years;
 
   let body = null;
@@ -95,6 +113,17 @@ export default function Calculators({ t, lang, initialTab = "sip", initialGoal =
           {rateSlider}
         </div>
         <Result items={[{ label: c.sip.invested, value: money(r.invested) }, { label: c.sip.gain, value: money(r.gain) }, { label: c.sip.value, value: money(r.value), strong: true }]} />
+        <div className="rounded-xl border border-brand-100 p-4">
+          <p className="mb-2 text-sm font-bold text-brand-900">{c.sip.compare}</p>
+          <div className="grid grid-cols-3 gap-2 text-center">
+            {RATES.map((pct) => (
+              <button key={pct} type="button" onClick={() => setRate(pct)} className={`rounded-lg p-2 ${pct === rate ? "bg-brand-50 ring-2 ring-brand-700" : "bg-paper"}`}>
+                <span className="block text-sm text-muted">{pct}%</span>
+                <span className="block text-lg font-extrabold text-brand-900">{money(sip(monthly, sipYears, pct).value)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </>
     );
   } else if (tab === "goal") {

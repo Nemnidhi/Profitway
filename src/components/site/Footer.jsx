@@ -19,6 +19,7 @@ export default function Footer({ t, logo }) {
           ) : (
             <p className="text-2xl font-extrabold text-white">Profitway</p>
           )}
+          <p className="font-bold text-white">{SITE.legalName}</p>
           <p className="font-semibold italic text-gold-400">{t.home.tagline}</p>
           <p className="max-w-sm text-brand-100/80">{t.footer.about}</p>
           <p className="text-brand-100/80">“{t.home.title}”</p>
