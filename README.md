@@ -13,3 +13,9 @@ Rebuild of profitway's site (now on GoDaddy Airo at godigital365.website) as our
 - Photos: `public/images/<name>.jpg|png|webp` — see docs/OPEN_ITEMS.md for the names
 
 Open items and what changed from the old site: docs/OPEN_ITEMS.md, docs/COMPLIANCE.md.
+
+## Client preview on Vercel (development only)
+
+Import github.com/Nemnidhi/Profitway at vercel.com/new (framework Next.js, no settings needed); every push to main
+redeploys. On Vercel (`VERCEL` is set) the site says noindex to search engines and keeps enquiries in /tmp, which Vercel
+wipes, so a form sent there is only a test. The real site runs on a server with `DATA_DIR` on disk and `SITE_URL` set.

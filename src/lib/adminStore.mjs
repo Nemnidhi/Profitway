@@ -4,7 +4,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 
-export const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(process.cwd(), "data");
+// On Vercel the code folder is read-only: /tmp is the only place it can write (and it does not last).
+export const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR)
+  : process.env.VERCEL ? "/tmp/profitway-data" : path.join(process.cwd(), "data");
 const FILE = path.join(DATA_DIR, "admins.json");
 const KEY_FILE = path.join(DATA_DIR, "session.key");
 const SCRYPT = { N: 16384, r: 8, p: 1, keylen: 64 };

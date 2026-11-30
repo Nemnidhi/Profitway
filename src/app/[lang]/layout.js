@@ -4,6 +4,7 @@ import { mukta } from "@/lib/fonts";
 import { getDict, NAV } from "@/lib/i18n";
 import { isLang, LANGS, SITE } from "@/lib/site.mjs";
 import { photo } from "@/lib/photos";
+import { SITE_URL } from "@/lib/deploy.mjs";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const t = getDict(lang);
   return {
-    metadataBase: new URL(process.env.SITE_URL || "http://localhost:3010"),
+    metadataBase: new URL(SITE_URL),
     title: { default: t.meta.title, template: `%s · Profitway` },
     description: t.meta.description,
     alternates: { languages: { "en-IN": "/en", "hi-IN": "/hi" } },

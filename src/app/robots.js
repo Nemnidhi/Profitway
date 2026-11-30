@@ -1,4 +1,6 @@
+import { PREVIEW, SITE_URL } from "@/lib/deploy.mjs";
+
 export default function robots() {
-  const base = process.env.SITE_URL || "http://localhost:3010";
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api"] }], sitemap: `${base}/sitemap.xml` };
+  if (PREVIEW) return { rules: [{ userAgent: "*", disallow: "/" }] };      // the client preview is never indexed
+  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api"] }], sitemap: `${SITE_URL}/sitemap.xml` };
 }

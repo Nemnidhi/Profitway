@@ -51,6 +51,8 @@ const nextConfig = {
           ...(isProduction ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
         ],
       },
+      // the client preview on Vercel (PREVIEW in src/lib/deploy.mjs): kept out of search engines
+      ...(process.env.VERCEL || process.env.SITE_PREVIEW === "1" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
     ];
   },
