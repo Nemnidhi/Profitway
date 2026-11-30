@@ -17,8 +17,7 @@ live site (godigital365.website, built on GoDaddy Airo) is untouched.
 
 Any of .webp / .jpg / .png, by these names. Missing ones show a neat placeholder, nothing breaks.
 
-- `puja` — Co-Director photo
-- `logo` — Profitway logo (until then a "PW" mark is shown)
+- done 30 Nov from their old site: `puja`, `logo` / `logo-mark` (cut from their logo, background made transparent), `story-*` (the 7 chapter pictures)
 - `doc-iso`, `doc-mca`, `doc-trademark`, `doc-pledge` — certificate scans
 
 ## Facts to confirm (src/lib/site.mjs)
@@ -59,3 +58,12 @@ the Sensex 12% CAGR chart, the "SIP ₹2.5 Cr vs home loan" comparison, "which m
 - The calculators are the Phase 3 "website calculators as lead magnets"; Phase 2's Financial Health Score can be
   added as one more.
 - Deploy: their own server or ours, domain, and moving off godigital365.website — owner's decision.
+
+## Client's WhatsApp, 30 Nov
+
+- Other photos missing: Puja ji and the 7 chapter pictures from their old site added.
+- Story sequence: back to their own numbering (the chapter pictures say Fire = chapter 3); the old site's text had it 5th.
+  The years now read Fire 2024 before Accident 2022-23 - confirm.
+- Logo: emblem in the header, full logo in the footer.
+- Tagline "Right Advice, Strong Future." (Hindi: सही सलाह, मज़बूत भविष्य।) in the header, home page and footer - an MFD saying
+  "advice": their call with their CA.

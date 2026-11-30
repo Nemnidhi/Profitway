@@ -36,11 +36,11 @@ export default async function SiteLayout({ children, params }) {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           {lang === "hi" ? "मुख्य सामग्री पर जाएँ" : "Skip to content"}
         </a>
-        <Header lang={lang} nav={t.nav} items={NAV} phone={SITE.phone} phoneDisplay={SITE.phoneDisplay} logo={photo("logo")} />
+        <Header lang={lang} nav={t.nav} items={NAV} phone={SITE.phone} phoneDisplay={SITE.phoneDisplay} mark={photo("logo-mark")} tagline={t.home.tagline} />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer t={t} />
+        <Footer t={t} logo={photo("logo")} />
         <WhatsAppButton label={t.common.whatsapp} text={t.common.whatsappText} />
       </body>
     </html>

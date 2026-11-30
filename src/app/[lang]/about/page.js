@@ -36,12 +36,15 @@ export default async function AboutPage({ params }) {
                 <span className="absolute -left-[2.6rem] top-5 flex h-9 w-9 items-center justify-center rounded-full bg-brand-800 text-sm font-extrabold text-gold-400 sm:-left-[3.6rem]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div className={`card ${i === a.chapters.length - 1 ? "border-gold-400 bg-gold-100/40" : ""}`}>
-                  <p className="text-sm font-bold uppercase tracking-wider text-gold-700">
-                    {chapter.tag} · {chapter.when}
-                  </p>
-                  <h3 className="mt-1 text-xl font-extrabold text-brand-900">{chapter.title}</h3>
-                  <p className="mt-2 text-lg leading-relaxed text-ink/85">{chapter.text}</p>
+                <div className={`card grid gap-5 sm:grid-cols-[180px_1fr] sm:items-start lg:grid-cols-[220px_1fr] ${i === a.chapters.length - 1 ? "border-gold-400 bg-gold-100/40" : ""}`}>
+                  <Photo name={chapter.photo} alt={chapter.title} aspect="aspect-square" placeholder={chapter.title} sizes="(min-width: 1024px) 220px, (min-width: 640px) 180px, 100vw" className="w-full max-w-[320px]" />
+                  <div>
+                    <p className="text-sm font-bold uppercase tracking-wider text-gold-700">
+                      {chapter.tag} · {chapter.when}
+                    </p>
+                    <h3 className="mt-1 text-xl font-extrabold text-brand-900">{chapter.title}</h3>
+                    <p className="mt-2 text-lg leading-relaxed text-ink/85">{chapter.text}</p>
+                  </div>
                 </div>
               </li>
             ))}

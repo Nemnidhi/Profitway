@@ -4,16 +4,24 @@ import { NAV } from "@/lib/i18n";
 import { SITE } from "@/lib/site.mjs";
 import Disclaimers from "./Disclaimers";
 
-export default function Footer({ t }) {
+export default function Footer({ t, logo }) {
   const lang = t.lang;
   const year = new Date().getFullYear();
   return (
     <footer className="mt-auto bg-brand-900 text-brand-50">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
-          <p className="text-2xl font-extrabold text-white">Profitway</p>
+          {logo ? (
+            <div className="inline-block rounded-2xl bg-paper p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={logo} alt="Profitway Investment" className="h-24 w-auto" />
+            </div>
+          ) : (
+            <p className="text-2xl font-extrabold text-white">Profitway</p>
+          )}
+          <p className="font-semibold italic text-gold-400">{t.home.tagline}</p>
           <p className="max-w-sm text-brand-100/80">{t.footer.about}</p>
-          <p className="text-gold-400">“{t.home.title}”</p>
+          <p className="text-brand-100/80">“{t.home.title}”</p>
         </div>
         <div>
           <p className="mb-3 font-bold text-white">{t.footer.links}</p>

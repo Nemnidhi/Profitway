@@ -9,7 +9,7 @@ const remember = (lang) => {
   document.cookie = `pw_lang=${lang}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
 };
 
-export default function Header({ lang, nav, items, phone, phoneDisplay, logo }) {
+export default function Header({ lang, nav, items, phone, phoneDisplay, mark, tagline }) {
   const pathname = usePathname();
   // The menu belongs to the page it was opened on, so it closes by itself when the page changes.
   const [openOn, setOpenOn] = useState(null);
@@ -28,18 +28,16 @@ export default function Header({ lang, nav, items, phone, phoneDisplay, logo }) 
     <header className="sticky top-0 z-40 border-b border-brand-100 bg-paper/95 backdrop-blur">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link href={`/${lang}`} className="flex min-w-0 items-center gap-2.5" aria-label="Profitway">
-          {logo ? (
+          {mark ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logo} alt="Profitway" className="h-10 w-auto" />
+            <img src={mark} alt="" className="h-11 w-auto shrink-0" />
           ) : (
-            <>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-800 text-lg font-extrabold text-gold-400">PW</span>
-              <span className="leading-none">
-                <span className="block text-xl font-extrabold tracking-tight text-brand-900">Profitway</span>
-                <span className="hidden whitespace-nowrap text-[11px] sm:block font-semibold uppercase tracking-[0.18em] text-gold-700">Investment · Health & Wealth</span>
-              </span>
-            </>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-800 text-lg font-extrabold text-gold-400">PW</span>
           )}
+          <span className="leading-none">
+            <span className="block text-xl font-extrabold tracking-tight text-brand-900">Profit<span className="text-gold-700">way</span></span>
+            <span className="hidden whitespace-nowrap text-[12px] font-semibold italic text-brand-700 sm:block">{tagline}</span>
+          </span>
         </Link>
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {items.map((item) => (
