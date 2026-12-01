@@ -14,7 +14,7 @@ export default function Footer({ t, logo }) {
           {logo ? (
             <div className="inline-block rounded-2xl bg-paper p-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logo} alt="Profitway Investment" className="h-24 w-auto" />
+              <img src={logo} alt="Profitway Investment" className="h-36 w-auto" />
             </div>
           ) : (
             <p className="text-2xl font-extrabold text-white">Profitway</p>

@@ -18,11 +18,12 @@ live site (godigital365.website, built on GoDaddy Airo) is untouched.
 Any of .webp / .jpg / .png, by these names. Missing ones show a neat placeholder, nothing breaks.
 
 - done 30 Nov from their old site: `puja`, `logo` / `logo-mark` (cut from their logo, background made transparent), `story-*` (the 7 chapter pictures)
-- `doc-iso`, `doc-mca`, `doc-trademark`, `doc-pledge` — certificate scans
+- done 1 Dec from the client's WhatsApp: `doc-arn` (AMFI card, home address blurred), `doc-nism`, `doc-iso`, `doc-startup`
+  (DPIIT), `doc-mca`, `doc-trademark`, `doc-pledge`, and a sharper `logo` / `logo-mark` from their logo file
 
 ## Facts to confirm (src/lib/site.mjs)
 
-- **EUIN** of the person who handles MF transactions (AMFI: every transaction carries it).
+- **EUIN**: E710728 (AMFI card, 1 Dec); ARN valid 25 Sep 2026 - 17 Sep 2029.
 - **IRDAI capacity**: POSP, agent of which insurer, or corporate agent, with licence number. Insurance pages are
   written as product information until this is known.
 - **MP RERA agent registration number** (must appear on every property ad and deal).
@@ -31,8 +32,8 @@ Any of .webp / .jpg / .png, by these names. Missing ones show a neat placeholder
 - **Phone**: the old site also has a placeholder `tel:+919999999999` link; we use +91 76939 10519 everywhere.
 - **CIN**: the old footer shows a placeholder `U65999XX2026PTC000000`; Documents shows U70200MP2026PTC084136.
   We use the second; confirm.
-- **Office address**: exact shop / floor at Gravity Mall.
-- **Shop dates**: About said 2007–2025, Documents said 2007–2024 (fire and house sale in 2024). We use 2024.
+- **Office address**: Cabin B5, Plot 27, 5th Floor, Gravity Mall ... 452010, from the ISO certificates (1 Dec).
+- **Shop dates**: 2007-2025, from the client (30 Nov).
 - Social links: confirm YouTube @profitway and X @profitway_in are theirs; the Instagram link is a single reel,
   better the profile URL.
 
@@ -84,3 +85,15 @@ the Sensex 12% CAGR chart, the "SIP ₹2.5 Cr vs home loan" comparison, "which m
   testimonials. Real ones need the client's words and the person's written permission; a picture dropped in as
   public/images/goal-<key>.webp replaces the drawing.
 - SIP and goal calculators: growth rate is 8 / 10 / 12% (buttons), and the SIP shows the value at all three.
+
+## Client's documents, 1 Dec (WhatsApp zip, 13 images)
+
+On the site: AMFI ARN card, NISM V-A, ISO 27001, DPIIT Startup India, MCA company data, trademark application (TM-A
+page 1), integrity pledge, and the logo. Kept off on purpose (owner / client can overrule):
+- **Company e-PAN card and the TAN letter**: tax identity numbers invite misuse; "shown on request" instead.
+- **CAMS ARN allotment letter**: same facts as the AMFI card, and it carries the director's home address.
+- **Home address** on the AMFI card is blurred.
+- **ISO 9001:2015 (UKcert)**: its certificate number reads "UQ - Draft". Not shown until the final certificate comes.
+- Trademark page 2 (verification) not needed.
+Note: the certificates spell the name "Bikash Agrawal"; the site uses "Biikash Aagrawal" as the client asked.
+The DPIIT certificate lists the company's industry as Real Estate / Housing.

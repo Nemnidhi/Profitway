@@ -3,6 +3,7 @@ import { getDict } from "@/lib/i18n";
 import { SITE } from "@/lib/site.mjs";
 import { PageHero, SectionHead, CtaBand } from "@/components/site/Blocks";
 import Photo from "@/components/site/Photo";
+import { photo } from "@/lib/photos";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -27,11 +28,20 @@ export default async function DocumentsPage({ params }) {
 
       <section className="section">
         <div className="wrap space-y-10">
-          {/* Certificate scans: public/images/doc-iso.*, doc-mca.*, doc-trademark.*, doc-pledge.* */}
+          {/* Document scans: public/images/doc-<key>.* (arn, nism, iso, startup, mca, trademark, pledge). Each opens full size. */}
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {d.items.map((item) => (
-              <div key={item.key} className="card flex flex-col gap-4 p-4">
-                <Photo name={`doc-${item.key}`} alt={item.title} aspect="aspect-[3/4]" placeholder={item.title} contain sizes="(min-width: 1024px) 25vw, 50vw" className="bg-paper" />
+            {d.items.map((item) => {
+              const full = photo(`doc-${item.key}`);
+              const scan = <Photo name={`doc-${item.key}`} alt={item.title} aspect="aspect-[3/4]" placeholder={item.title} contain sizes="(min-width: 1024px) 25vw, 50vw" className="bg-paper" />;
+              return (
+                <div key={item.key} className="card flex flex-col gap-4 p-4">
+                  {full ? (
+                    <a href={full} target="_blank" rel="noreferrer" title={d.open} className="block transition hover:opacity-90">
+                      {scan}
+                    </a>
+                  ) : (
+                    scan
+                  )}
                 <div>
                   <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-700">
                     <BadgeCheckIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -41,7 +51,8 @@ export default async function DocumentsPage({ params }) {
                   <p className="text-sm text-muted">{item.by}</p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
           <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
             <div className="card">

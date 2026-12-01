@@ -11,13 +11,13 @@ export const SITE = {
   whatsapp: "917693910519",
   email: "profitwayinvestments@gmail.com",
   city: "Indore, Madhya Pradesh",
-  // Shown as the office line; the exact shop / floor number is still to come from Profitway.
-  office: "Gravity Mall, Indore, Madhya Pradesh",
+  // The office as on the ISO certificates (client's documents, 1 Dec 2026).
+  office: "Cabin B5, Plot 27, 5th Floor, Gravity Mall, Mechanic Nagar, Scheme No. 54, Vijay Nagar, Indore, Madhya Pradesh 452010",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Gravity+Mall+Indore",
   // Registrations. Shown wherever the product line appears (footer, services, documents).
   arn: "ARN-370848",
-  euin: null, // e.g. "E123456": every MF transaction carries it (AMFI)
-  arnValidTill: null,
+  euin: "E710728", // from the AMFI ARN card; every MF transaction carries it
+  arnValidTill: "2029-09-17", // ARN valid 25 Sep 2026 - 17 Sep 2029
   irdai: null, // e.g. "POSP / agent of <insurer>, licence no. ..." (IRDAI capacity for insurance)
   rera: null, // MP RERA agent registration no., e.g. "AG-MP-..."
   directors: [
